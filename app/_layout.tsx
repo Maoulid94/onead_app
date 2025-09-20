@@ -1,29 +1,76 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { AuthProvider } from "@/components/hooks/authContext";
+import { ClientProvider } from "@/components/shared/ClientContext";
+import ThemeProvider, { useTheme } from "@/components/shared/ThemeContext";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Stack } from "expo-router";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
-
+const queryClient = new QueryClient();
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+  function RootLayoutInner() {
+    const { colors } = useTheme();
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    return (
       <Stack>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
+        <Stack.Screen name="auth/sign_Up" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="screens/Settings"
+          options={{
+            title: "Settings",
+            headerStyle: { backgroundColor: colors.BG_CONTENT },
+            headerTitleStyle: { color: colors.TEXT },
+            headerTintColor: colors.Icons_Tint,
+          }}
+        />
+        <Stack.Screen
+          name="screens/inputIndexCpmpteur"
+          options={{
+            title: "Index compteur",
+            headerStyle: { backgroundColor: colors.BG_CONTENT },
+            headerTitleStyle: { color: colors.TEXT },
+            headerTintColor: colors.Icons_Tint,
+          }}
+        />
+        <Stack.Screen
+          name="screens/uploadPhoto"
+          options={{
+            title: "Prendre une photo",
+            headerStyle: { backgroundColor: colors.BG_CONTENT },
+            headerTitleStyle: { color: colors.TEXT },
+            headerTintColor: colors.Icons_Tint,
+          }}
+        />
+        <Stack.Screen
+          name="screens/displayPhotoCompteur"
+          options={{
+            title: "Photo du Compteur",
+            headerStyle: { backgroundColor: colors.BG_CONTENT },
+            headerTitleStyle: { color: colors.TEXT },
+            headerTintColor: colors.Icons_Tint,
+          }}
+        />
+        <Stack.Screen
+          name="screens/infoProfile"
+          options={{
+            title: "Profil",
+            headerStyle: { backgroundColor: colors.BG_CONTENT },
+            headerTitleStyle: { color: colors.TEXT },
+            headerTintColor: colors.Icons_Tint,
+          }}
+        />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    );
+  }
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ClientProvider>
+          <ThemeProvider>
+            <RootLayoutInner />
+          </ThemeProvider>
+        </ClientProvider>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }
