@@ -13,6 +13,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { BarChart } from "react-native-gifted-charts";
 import { useClientData } from "../../components/hooks/useClientData";
 
 const PERIODS = [
@@ -172,11 +173,11 @@ export default function Dashboard() {
       const bars = lastYears.map((yr) => {
         const value = rec[yr] ?? 0;
         const baseColor = yearColors[yr];
-        // const frontColor =
-        //   selectedYear === undefined || selectedYear === yr
-        //     ? baseColor
-        //     : withAlpha(baseColor, 0.25);
-        const frontColor = baseColor;
+        const frontColor =
+          selectedYear === undefined || selectedYear === yr
+            ? baseColor
+            : withAlpha(baseColor, 0.25);
+        // const frontColor = baseColor;
         return {
           value,
           frontColor,
@@ -221,13 +222,10 @@ export default function Dashboard() {
             </Text>
           </View>
         )}
-
         <InfoHeader idClient={user?.id_client ?? 0} colors={colors} />
-
         <Text style={[styles.title, { color: colors.TEXT }]}>
           Vos consommations des trois dernières années
         </Text>
-
         {/* Legend */}
         <View style={styles.legendRow}>
           {lastYears.map((yr) => {
@@ -281,10 +279,9 @@ export default function Dashboard() {
             </Pressable>
           )}
         </View>
-
         {/* Grouped BarChart */}
         <View style={[styles.card]}>
-          {/* <BarChart
+          <BarChart
             data={flatData}
             height={340}
             width={380}
@@ -314,7 +311,7 @@ export default function Dashboard() {
             xAxisColor={colors.TEXT}
             yAxisColor={colors.TEXT}
             dashWidth={0}
-          /> */}
+          />
         </View>
       </ScrollView>
     </View>
